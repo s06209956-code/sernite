@@ -1,36 +1,38 @@
-
-* {
-  box-sizing: border-box;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle, #e8edf5);
+  font-family: var(--font-sans, Arial, sans-serif);
 }
 
 .navbar {
-  width: 100%;
-  background: #ffffff;
-  padding: 20px 7%;
-  border-bottom: 1px solid #eeeeee;
-  font-family: Arial, sans-serif;
-  position: relative;
-  z-index: 1000;
+  padding: 18px var(--gutter-x, 7%);
 }
 
 .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1300px;
-  margin: auto;
+  gap: 24px;
+  max-width: var(--container-max, 1300px);
+  margin: 0 auto;
 }
 
 .nav-logo {
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 800;
-  color: #14213d;
+  color: var(--ink-primary, #14213d);
   text-decoration: none;
-  letter-spacing: 1px;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .nav-logo span {
-  color: #2878ff;
+  color: var(--accent-primary, #2878ff);
 }
 
 .nav-links {
@@ -43,114 +45,117 @@
 }
 
 .nav-links a {
+  position: relative;
   text-decoration: none;
-  color: #333333;
+  color: var(--ink-secondary, #334155);
   font-size: 15px;
   font-weight: 500;
-  transition: 0.3s;
+  transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
-  color: #2878ff;
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--accent-primary, #2878ff);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .nav-button {
-  background: #2878ff;
-  color: white;
+  background: var(--accent-primary, #2878ff);
+  color: #ffffff;
   text-decoration: none;
-  padding: 13px 24px;
-  border-radius: 6px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm, 6px);
   font-size: 14px;
   font-weight: 600;
-  transition: 0.3s;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.nav-button:hover {
-  background: #14213d;
+.nav-button:hover,
+.nav-button:focus-visible {
+  background: var(--ink-primary, #14213d);
+  transform: translateY(-1px);
 }
-
-/* Hamburger Button */
 
 .menu-toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  background: none;
-  border: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle, #e8edf5);
+  border-radius: var(--radius-sm, 6px);
   cursor: pointer;
-  padding: 8px;
+  padding: 9px;
 }
 
 .menu-toggle span {
-  width: 25px;
-  height: 3px;
-  background: #14213d;
+  width: 22px;
+  height: 2.5px;
+  background: var(--ink-primary, #14213d);
   border-radius: 3px;
-  transition: 0.3s;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-/* Mobile Responsive */
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
 
-@media (max-width: 768px) {
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
 
-  .navbar {
-    padding: 18px 5%;
-  }
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
 
-  .nav-container {
-    flex-wrap: wrap;
-  }
-
+@media (max-width: 900px) {
   .menu-toggle {
     display: flex;
   }
 
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
-    width: 100%;
-    background: white;
-    padding: 10px 0;
-    order: 4;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-subtle, #e8edf5);
+    padding: 12px var(--gutter-x, 5%);
+    box-shadow: 0 18px 30px rgba(20, 33, 61, 0.08);
   }
 
   .nav-links.active {
     display: flex;
   }
 
-  .nav-links li {
-    width: 100%;
-  }
-
   .nav-links a {
     display: block;
-    width: 100%;
-    padding: 14px 5px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #f1f5f9;
   }
 
-  .nav-button {
-    margin-left: auto;
-    margin-right: 12px;
-    padding: 10px 14px;
-    font-size: 12px;
+  .nav-links li:last-child a {
+    border-bottom: none;
   }
-
 }
 
-/* Small Mobile Screens */
-
-@media (max-width: 400px) {
-
+@media (max-width: 480px) {
   .nav-logo {
     font-size: 22px;
   }
 
   .nav-button {
-    padding: 9px 10px;
-    font-size: 11px;
+    padding: 10px 14px;
+    font-size: 13px;
   }
-
 }

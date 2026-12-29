@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../api/client';
 import './blog.css';
 
@@ -50,6 +50,7 @@ function Blog() {
   const [loading, setLoading] = useState(true);
   const [selectedPost, setSelectedPost] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const detailRequestRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -77,40 +78,51 @@ function Blog() {
 
   async function handleReadArticle(e, post) {
     e.preventDefault();
+    const requestId = ++detailRequestRef.current;
     setSelectedPost(post);
     setDetailLoading(true);
     try {
       const slugOrId = post.slug || post._id || post.id;
       const data = await apiFetch(`/api/blogs/${encodeURIComponent(slugOrId)}`);
+      if (detailRequestRef.current !== requestId) return;
       setSelectedPost(data.blog || data || post);
     } catch {
       // Keep the card data already set
     } finally {
-      setDetailLoading(false);
+      if (detailRequestRef.current === requestId) setDetailLoading(false);
     }
   }
 
+  function handleBackToPosts() {
+    detailRequestRef.current += 1;
+    setDetailLoading(false);
+    setSelectedPost(null);
+  }
+
   return (
-    <section className="blog-section" id="blog">
+    <section className="blog-section" id="blog" aria-labelledby="blog-heading">
       <div className="blog-container">
         <div className="blog-heading">
-          <span>INSIGHTS & UPDATES</span>
-          <h2>Latest Blog Posts</h2>
+          <span>INSIGHTS &amp; UPDATES</span>
+          <h2 id="blog-heading">Latest Blog Posts</h2>
           <p>
             Engineering notes, architecture guides, and perspectives from the Sernite team.
           </p>
         </div>
 
-        {loading && <p style={{ textAlign: 'center', marginBottom: '1rem' }}>Loading articles...</p>}
+        {loading && (
+          <p className="blog-status" role="status" aria-live="polite">
+            Loading articles...
+          </p>
+        )}
 
         {selectedPost ? (
-          <article className="blog-card" style={{ maxWidth: '820px', margin: '0 auto' }}>
+          <article className="blog-card blog-detail">
             <div>
               <button
                 type="button"
-                className="blog-link"
-                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', marginBottom: '1rem' }}
-                onClick={() => setSelectedPost(null)}
+                className="blog-back-btn"
+                onClick={handleBackToPosts}
               >
                 ← Back to Blog Posts
               </button>
@@ -124,9 +136,9 @@ function Blog() {
 
               <h3>{selectedPost.title}</h3>
               {detailLoading ? (
-                <p>Loading full article...</p>
+                <p className="blog-status">Loading full article...</p>
               ) : (
-                <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
+                <p className="blog-prose">
                   {selectedPost.content || selectedPost.excerpt}
                 </p>
               )}

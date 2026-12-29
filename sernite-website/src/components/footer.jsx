@@ -1,11 +1,9 @@
-
-import './Footer.css';
+import './footer.css';
 
 function Footer() {
   return (
     <footer className="footer" id="footer">
       <div className="footer-container">
-
         <div className="footer-about">
           <h2>SERNITE<span>.</span></h2>
           <p>
@@ -14,21 +12,21 @@ function Footer() {
           </p>
         </div>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Quick links">
           <h3>Quick Links</h3>
           <a href="/">Home</a>
           <a href="#services">Services</a>
           <a href="#about">About Us</a>
           <a href="#projects">Projects</a>
-        </div>
+        </nav>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer services">
           <h3>Our Services</h3>
           <a href="#services">Web Development</a>
           <a href="#services">App Development</a>
           <a href="#services">UI/UX Design</a>
           <a href="#services">Digital Solutions</a>
-        </div>
+        </nav>
 
         <div className="footer-contact">
           <h3>Contact Us</h3>
@@ -36,7 +34,6 @@ function Footer() {
           <p>Website: www.sernite.com</p>
           <a href="#contact">Send an Inquiry →</a>
         </div>
-
       </div>
 
       <div className="footer-bottom">

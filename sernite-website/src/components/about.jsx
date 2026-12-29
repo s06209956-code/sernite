@@ -1,15 +1,30 @@
-
 import './about.css';
+
+const ABOUT_PILLARS = [
+  {
+    id: 'mission',
+    title: 'Our Mission',
+    description:
+      'To empower businesses with reliable, innovative and user-friendly technology solutions.',
+  },
+  {
+    id: 'vision',
+    title: 'Our Vision',
+    description:
+      'To become a trusted technology partner driving digital transformation and business growth.',
+  },
+];
+
+const ABOUT_TAGS = ['Innovation', 'Technology', 'Growth'];
 
 function About() {
   return (
-    <section className="about-section" id="about">
+    <section className="about-section" id="about" aria-labelledby="about-heading">
       <div className="about-container">
-
         <div className="about-content">
           <span className="about-label">ABOUT SERNITE</span>
 
-          <h2>
+          <h2 id="about-heading">
             Building Digital Solutions
             <span> That Drive Growth</span>
           </h2>
@@ -23,21 +38,12 @@ function About() {
           </p>
 
           <div className="about-cards">
-            <div className="about-card">
-              <h3>Our Mission</h3>
-              <p>
-                To empower businesses with reliable, innovative
-                and user-friendly technology solutions.
-              </p>
-            </div>
-
-            <div className="about-card">
-              <h3>Our Vision</h3>
-              <p>
-                To become a trusted technology partner driving
-                digital transformation and business growth.
-              </p>
-            </div>
+            {ABOUT_PILLARS.map((pillar) => (
+              <article className="about-card" key={pillar.id}>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.description}</p>
+              </article>
+            ))}
           </div>
 
           <a href="#services" className="about-button">
@@ -45,20 +51,19 @@ function About() {
           </a>
         </div>
 
-        <div className="about-visual">
+        <div className="about-visual" aria-hidden="true">
           <div className="about-visual-card">
             <div className="about-icon">✦</div>
             <h3>Technology Meets Innovation</h3>
             <p>Creating smarter digital experiences.</p>
 
-            <div className="about-tags">
-              <span>Innovation</span>
-              <span>Technology</span>
-              <span>Growth</span>
-            </div>
+            <ul className="about-tags">
+              {ABOUT_TAGS.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
           </div>
         </div>
-
       </div>
     </section>
   );

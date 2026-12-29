@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../api/client';
+import './projects.css';
 
 const FALLBACK_PROJECTS = [
   {
@@ -33,6 +34,7 @@ function Projects() {
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const detailRequestRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -60,45 +62,57 @@ function Projects() {
 
   async function handleOpenProject(e, project) {
     e.preventDefault();
+    const requestId = ++detailRequestRef.current;
     setSelectedProject(project);
     setDetailLoading(true);
     try {
       const slugOrId = project.slug || project._id;
       const data = await apiFetch(`/api/projects/${encodeURIComponent(slugOrId)}`);
+      if (detailRequestRef.current !== requestId) return;
       setSelectedProject(data.project || data || project);
     } catch {
       // Keep already loaded project
     } finally {
-      setDetailLoading(false);
+      if (detailRequestRef.current === requestId) setDetailLoading(false);
     }
   }
 
+  function handleBackToList() {
+    detailRequestRef.current += 1;
+    setDetailLoading(false);
+    setSelectedProject(null);
+  }
+
   return (
-    <section className="projects-section" id="projects">
+    <section className="projects-section" id="projects" aria-labelledby="projects-heading">
       <div className="projects-container">
         <div className="projects-heading">
-          <span>SELECTED WORK</span>
-          <h2>Featured Projects</h2>
+          <span className="projects-eyebrow">SELECTED WORK</span>
+          <h2 id="projects-heading">Featured Projects</h2>
           <p>Production systems delivered across web platforms, APIs, and applied automation.</p>
         </div>
 
-        {loading && <p className="projects-status">Loading projects...</p>}
+        {loading && (
+          <p className="projects-status" role="status" aria-live="polite">
+            Loading projects...
+          </p>
+        )}
 
         {selectedProject ? (
           <article className="project-card project-detail">
             <button
               type="button"
-              className="project-link"
-              onClick={() => setSelectedProject(null)}
+              className="project-back-btn"
+              onClick={handleBackToList}
             >
               ← Back to Projects
             </button>
             <h3>{selectedProject.title}</h3>
-            <p>{selectedProject.summary}</p>
+            <p className="project-lead">{selectedProject.summary}</p>
             {detailLoading ? (
-              <p>Loading case study...</p>
+              <p className="projects-status">Loading case study...</p>
             ) : (
-              <p>{selectedProject.description || selectedProject.summary}</p>
+              <p className="project-body">{selectedProject.description || selectedProject.summary}</p>
             )}
             {Array.isArray(selectedProject.techStack) && selectedProject.techStack.length > 0 && (
               <div className="project-tags">
@@ -109,18 +123,20 @@ function Projects() {
                 ))}
               </div>
             )}
-            <div className="project-actions">
-              {selectedProject.liveUrl && (
-                <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
-                  Live Demo →
-                </a>
-              )}
-              {selectedProject.repoUrl && (
-                <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer">
-                  Repository →
-                </a>
-              )}
-            </div>
+            {(selectedProject.liveUrl || selectedProject.repoUrl) && (
+              <div className="project-actions">
+                {selectedProject.liveUrl && (
+                  <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer">
+                    Live Demo →
+                  </a>
+                )}
+                {selectedProject.repoUrl && (
+                  <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer">
+                    Repository →
+                  </a>
+                )}
+              </div>
+            )}
           </article>
         ) : (
           <div className="projects-grid">
@@ -128,11 +144,14 @@ function Projects() {
               const key = project._id || project.slug;
               return (
                 <article className="project-card" key={key}>
-                  <div>
-                    {project.featured && <span className="project-badge">Featured</span>}
+                  <div className="project-card-body">
+                    <div className="project-card-top">
+                      <span className="project-label">Case Study</span>
+                      {project.featured && <span className="project-badge">Featured</span>}
+                    </div>
                     <h3>{project.title}</h3>
                     <p>{project.summary}</p>
-                    {Array.isArray(project.techStack) && project.techStack.length > 0 && (
+                    {Array.isArray(project.techStack) && selectedProject?.techStack !== project.techStack && project.techStack.length > 0 && (
                       <div className="project-tags">
                         {project.techStack.map((tech) => (
                           <span key={tech} className="project-tag">

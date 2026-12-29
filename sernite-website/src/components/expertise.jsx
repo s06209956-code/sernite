@@ -1,25 +1,23 @@
-
 import './expertise.css';
 
 const technologies = [
-  { icon: '⚛️', name: 'React.js', category: 'Frontend' },
-  { icon: '🟢', name: 'Node.js', category: 'Backend' },
-  { icon: '🚀', name: 'Express.js', category: 'Backend' },
-  { icon: '🍃', name: 'MongoDB', category: 'Database' },
-  { icon: '🌐', name: 'HTML5', category: 'Web Technology' },
-  { icon: '🎨', name: 'CSS3', category: 'Web Technology' },
-  { icon: '📜', name: 'JavaScript', category: 'Programming' },
-  { icon: '🐙', name: 'Git & GitHub', category: 'Version Control' }
+  { slug: 'react', icon: '⚛️', name: 'React.js', category: 'Frontend' },
+  { slug: 'nodejs', icon: '🟢', name: 'Node.js', category: 'Backend' },
+  { slug: 'expressjs', icon: '🚀', name: 'Express.js', category: 'Backend' },
+  { slug: 'mongodb', icon: '🍃', name: 'MongoDB', category: 'Database' },
+  { slug: 'html5', icon: '🌐', name: 'HTML5', category: 'Web Technology' },
+  { slug: 'css3', icon: '🎨', name: 'CSS3', category: 'Web Technology' },
+  { slug: 'javascript', icon: '📜', name: 'JavaScript', category: 'Programming' },
+  { slug: 'git-github', icon: '🐙', name: 'Git & GitHub', category: 'Version Control' },
 ];
 
 function Expertise() {
   return (
-    <section className="expertise-section" id="expertise">
+    <section className="expertise-section" id="expertise" aria-labelledby="expertise-heading">
       <div className="expertise-container">
-
         <div className="expertise-heading">
           <span>OUR TECHNOLOGY STACK</span>
-          <h2>Tools & Technologies We Work With</h2>
+          <h2 id="expertise-heading">Tools &amp; Technologies We Work With</h2>
           <p>
             We use modern technologies to build scalable,
             secure and high-performance digital solutions.
@@ -27,15 +25,14 @@ function Expertise() {
         </div>
 
         <div className="expertise-grid">
-          {technologies.map((tech, index) => (
-            <div className="expertise-card" key={index}>
-              <div className="expertise-icon">{tech.icon}</div>
+          {technologies.map((tech) => (
+            <article className="expertise-card" key={tech.slug}>
+              <div className="expertise-icon" aria-hidden="true">{tech.icon}</div>
               <h3>{tech.name}</h3>
               <p>{tech.category}</p>
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

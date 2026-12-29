@@ -1,9 +1,8 @@
 import { useState } from 'react';
+import { apiFetch } from '../api/client';
 import './contact.css';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000';
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REQUEST_TIMEOUT_MS = 10000;
 
 const initialForm = {
   name: '',
@@ -53,21 +52,13 @@ function Contact() {
     }
 
     setStatus({ loading: true, error: '', success: '' });
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE}/api/contacts`, {
+      const data = await apiFetch('/api/contacts', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
+        body: payload,
+        timeoutMs: 10000,
       });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.message || 'Submission failed');
-      }
 
       setStatus({
         loading: false,
@@ -77,78 +68,83 @@ function Contact() {
       setFormData(initialForm);
     } catch (err) {
       const message =
-        err.name === 'AbortError'
+        err?.code === 'TIMEOUT'
           ? 'Request timed out. Check if the Express server and MongoDB connection are responding.'
-          : err.message || 'Submission failed';
+          : err?.message || 'Submission failed';
 
       setStatus({ loading: false, error: message, success: '' });
-    } finally {
-      clearTimeout(timer);
     }
   }
 
   return (
-    <section className="contact-section" id="contact">
+    <section className="contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="contact-container">
         <div className="contact-info">
-          <span>GET IN TOUCH</span>
-          <h2>Start a Project With Sernite</h2>
+          <span className="contact-eyebrow">GET IN TOUCH</span>
+          <h2 id="contact-heading">Start a Project With Sernite</h2>
           <p>
             Share your requirements for web, mobile, cloud, AI/ML, or custom software and
             our team will follow up.
           </p>
           <div className="contact-details">
-            <div><strong>Email:</strong> hello@sernite.example</div>
+            <div><strong>Email:</strong> info@sernite.com</div>
             <div><strong>Response Time:</strong> Within 1 business day</div>
           </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit} noValidate>
-          <label>
-            Full Name *
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              required
-            />
-          </label>
+          <div className="contact-row">
+            <label>
+              Full Name *
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Your name"
+                autoComplete="name"
+                required
+              />
+            </label>
 
-          <label>
-            Email Address *
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@company.com"
-              required
-            />
-          </label>
+            <label>
+              Email Address *
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@company.com"
+                autoComplete="email"
+                required
+              />
+            </label>
+          </div>
 
-          <label>
-            Phone
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+91 XXXXX XXXXX"
-            />
-          </label>
+          <div className="contact-row">
+            <label>
+              Phone
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+91 XXXXX XXXXX"
+                autoComplete="tel"
+              />
+            </label>
 
-          <label>
-            Subject
-            <input
-              type="text"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder="Project inquiry / Quote"
-            />
-          </label>
+            <label>
+              Subject
+              <input
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                placeholder="Project inquiry / Quote"
+              />
+            </label>
+          </div>
 
           <label>
             Message *

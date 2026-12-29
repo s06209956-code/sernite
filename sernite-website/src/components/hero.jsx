@@ -1,17 +1,26 @@
+import './hero.css';
 
-import './Hero.css';
+const HERO_STATS = [
+  { value: '10+', label: 'Technology Services' },
+  { value: '100%', label: 'Commitment to Quality' },
+  { value: '24/7', label: 'Digital Innovation' },
+];
+
+const VISUAL_PILLARS = [
+  'Web Development',
+  'AI Solutions',
+  'Cloud Technology',
+];
 
 function Hero() {
   return (
-    <section className="hero-section" id="home">
-
+    <section className="hero-section" id="home" aria-labelledby="hero-heading">
       <div className="hero-content">
-
         <span className="hero-tag">
           INNOVATION • TECHNOLOGY • GROWTH
         </span>
 
-        <h1>
+        <h1 id="hero-heading">
           Transforming Ideas Into
           <span> Digital Excellence.</span>
         </h1>
@@ -28,34 +37,25 @@ function Hero() {
           </a>
 
           <a href="#contact" className="hero-secondary-btn">
-            Let's Discuss Your Project
+            Let&apos;s Discuss Your Project
           </a>
         </div>
 
-        <div className="hero-stats">
-          <div>
-            <h3>10+</h3>
-            <span>Technology Services</span>
-          </div>
-
-          <div>
-            <h3>100%</h3>
-            <span>Commitment to Quality</span>
-          </div>
-
-          <div>
-            <h3>24/7</h3>
-            <span>Digital Innovation</span>
-          </div>
-        </div>
-
+        <dl className="hero-stats" aria-label="Key highlights">
+          {HERO_STATS.map((stat) => (
+            <div className="hero-stat-item" key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="hero-visual">
+      <div className="hero-visual" aria-hidden="true">
         <div className="visual-card">
           <div className="visual-top">
-            <span>✦</span>
-            <span>Digital Innovation</span>
+            <span className="visual-spark">✦</span>
+            <span className="visual-badge">Digital Innovation</span>
           </div>
 
           <div className="visual-circle">
@@ -67,14 +67,13 @@ function Hero() {
           <h2>Build. Innovate. Grow.</h2>
           <p>Technology that moves businesses forward.</p>
 
-          <div className="visual-bottom">
-            <span>Web Development</span>
-            <span>AI Solutions</span>
-            <span>Cloud Technology</span>
-          </div>
+          <ul className="visual-bottom">
+            {VISUAL_PILLARS.map((pillar) => (
+              <li key={pillar}>{pillar}</li>
+            ))}
+          </ul>
         </div>
       </div>
-
     </section>
   );
 }
