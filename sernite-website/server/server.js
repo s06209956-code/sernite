@@ -15,22 +15,26 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const isProd = process.env.NODE_ENV === 'production';
+
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
 
 const allowedOrigins = Array.from(
   new Set([
     ...(process.env.CLIENT_ORIGIN || 'http://localhost:5173')
       .split(',')
-      .map((origin) => origin.trim())
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
       .filter(Boolean),
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
+    ...(!isProd ? ['http://localhost:5173', 'http://127.0.0.1:5173'] : []),
   ])
 );
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const normalized = origin ? origin.replace(/\/+$/, '') : origin;
+      if (!normalized || allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
       const err = new Error('Not allowed by CORS');
@@ -65,8 +69,11 @@ app.use((err, _req, res, _next) => {
   if (err?.name === 'ValidationError' || err?.name === 'CastError') {
     return res.status(400).json({ message: err.message });
   }
+  const status = err?.status || 500;
   console.error('Unhandled error:', err);
-  return res.status(err?.status || 500).json({ message: err?.message || 'Internal server error' });
+  const message =
+    status >= 500 && isProd ? 'Internal server error' : err?.message || 'Internal server error';
+  return res.status(status).json({ message });
 });
 
 async function start() {
