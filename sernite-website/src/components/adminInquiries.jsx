@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { apiFetch } from '../api/client';
 
 const TABS = ['inquiries', 'projects', 'blogs', 'testimonials', 'careers'];
 const INQUIRY_FILTERS = ['all', 'new', 'read', 'archived'];
 
-function isAuthError(message = '') {
+function isAuthError(err) {
+  if (err?.status === 401 || err?.status === 403) return true;
+  const message = err?.message || '';
   return /\b(401|403)\b|unauthorized|forbidden|jwt|token/i.test(message);
 }
 
@@ -14,6 +16,8 @@ export default function AdminInquiries() {
   const [errorMsg, setErrorMsg] = useState('');
   const [authBlocked, setAuthBlocked] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const tabRequestRef = useRef(0);
 
   // Admin Stats (/api/admin/stats)
   const [stats, setStats] = useState(null);
@@ -62,7 +66,7 @@ export default function AdminInquiries() {
   function reportError(err, fallback) {
     const msg = err?.message || fallback;
     setErrorMsg(msg);
-    if (isAuthError(msg)) {
+    if (isAuthError(err)) {
       setAuthBlocked(true);
     }
   }
@@ -78,6 +82,7 @@ export default function AdminInquiries() {
   }
 
   async function loadTabData(tab = activeTab) {
+    const requestId = ++tabRequestRef.current;
     setErrorMsg('');
     setLoading(true);
     try {
@@ -86,30 +91,36 @@ export default function AdminInquiries() {
           apiFetch('/api/contacts', { auth: true }),
           apiFetch('/api/quotes', { auth: true }),
         ]);
+        if (tabRequestRef.current !== requestId) return;
         setContacts(Array.isArray(cRes) ? cRes : cRes.contacts || []);
         setQuotes(Array.isArray(qRes) ? qRes : qRes.quotes || []);
       } else if (tab === 'projects') {
-        const data = await apiFetch('/api/projects?all=1');
+        const data = await apiFetch('/api/projects?all=1', { auth: true });
+        if (tabRequestRef.current !== requestId) return;
         setProjects(data.projects || []);
       } else if (tab === 'blogs') {
-        const data = await apiFetch('/api/blogs?all=1');
+        const data = await apiFetch('/api/blogs?all=1', { auth: true });
+        if (tabRequestRef.current !== requestId) return;
         setBlogs(data.blogs || []);
       } else if (tab === 'testimonials') {
         const data = await apiFetch('/api/testimonials/all', { auth: true });
+        if (tabRequestRef.current !== requestId) return;
         setTestimonials(data.testimonials || []);
       } else if (tab === 'careers') {
         const [jRes, aRes] = await Promise.all([
           apiFetch('/api/careers/jobs'),
           apiFetch('/api/careers/applications', { auth: true }),
         ]);
+        if (tabRequestRef.current !== requestId) return;
         setJobs(jRes.jobs || []);
         setApplications(aRes.applications || []);
       }
       setAuthBlocked(false);
     } catch (err) {
+      if (tabRequestRef.current !== requestId) return;
       reportError(err, 'Failed to load data.');
     } finally {
-      setLoading(false);
+      if (tabRequestRef.current === requestId) setLoading(false);
     }
   }
 
@@ -339,9 +350,9 @@ export default function AdminInquiries() {
   }
 
   return (
-    <section className="admin-panel">
+    <section className="admin-panel" aria-labelledby="admin-heading">
       <div className="admin-header">
-        <h2>Admin Dashboard</h2>
+        <h2 id="admin-heading">Admin Dashboard</h2>
         <button
           type="button"
           onClick={() => {
@@ -354,7 +365,7 @@ export default function AdminInquiries() {
       </div>
 
       {authBlocked && (
-        <div className="admin-card status-err">
+        <div className="admin-card status-err" role="alert">
           Admin access required or session expired. Please sign in with an admin account and click Refresh.
         </div>
       )}
@@ -401,8 +412,16 @@ export default function AdminInquiries() {
         ))}
       </div>
 
-      {statusMsg && <p className="status-ok">{statusMsg}</p>}
-      {errorMsg && <p className="status-err">{errorMsg}</p>}
+      {statusMsg && (
+        <p className="status-ok" role="status" aria-live="polite">
+          {statusMsg}
+        </p>
+      )}
+      {errorMsg && (
+        <p className="status-err" role="alert">
+          {errorMsg}
+        </p>
+      )}
       {loading && <p className="status-loading">Loading...</p>}
 
       {activeTab === 'inquiries' && (
@@ -573,7 +592,7 @@ export default function AdminInquiries() {
           {testimonials.map((t) => (
             <div key={t._id} className="admin-card">
               <div>
-                <strong>{t.name}</strong>: "{t.quote}" ({t.approved ? 'Approved' : 'Pending'})
+                <strong>{t.name}</strong>: &ldquo;{t.quote}&rdquo; ({t.approved ? 'Approved' : 'Pending'})
               </div>
               <div className="admin-header">
                 <button

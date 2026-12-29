@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiRequest, getAuthToken, setAuthToken } from '../api/client';
+import { apiFetch, getAuthToken, setAuthToken } from '../api/client';
 import '../components/adminInquiries.css';
 
 export default function UserDashboard() {
@@ -15,7 +15,7 @@ export default function UserDashboard() {
     setLoading(true);
     setStatus('');
     try {
-      const res = await apiRequest('/api/auth/me', { auth: true });
+      const res = await apiFetch('/api/auth/me', { auth: true });
       if (!isMounted()) return;
       setProfile(res.user || res);
     } catch (err) {
@@ -55,7 +55,7 @@ export default function UserDashboard() {
           ? { name: name.trim(), email: email.trim(), password }
           : { email: email.trim(), password };
 
-      const res = await apiRequest(endpoint, { method: 'POST', body: payload });
+      const res = await apiFetch(endpoint, { method: 'POST', body: payload });
       if (res.token) {
         setAuthToken(res.token);
       }
@@ -77,8 +77,8 @@ export default function UserDashboard() {
 
   if (!profile) {
     return (
-      <section className="admin-panel">
-        <h2>{mode === 'register' ? 'Create Account' : 'User Login'}</h2>
+      <section className="admin-panel" aria-labelledby="auth-heading">
+        <h2 id="auth-heading">{mode === 'register' ? 'Create Account' : 'User Login'}</h2>
         <div className="admin-tabs" style={{ marginBottom: 12 }}>
           <button
             type="button"
@@ -96,7 +96,7 @@ export default function UserDashboard() {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="admin-form">
           {mode === 'register' && (
             <input
               type="text"
@@ -128,15 +128,21 @@ export default function UserDashboard() {
             {loading ? 'Please wait...' : mode === 'register' ? 'Register' : 'Sign In'}
           </button>
         </form>
-        {status && <p>{status}</p>}
+        {status && (
+          <p className="status-err" role="status" aria-live="polite">
+            {status}
+          </p>
+        )}
       </section>
     );
   }
 
+  const isAdmin = profile.role === 'admin';
+
   return (
-    <section className="admin-panel">
+    <section className="admin-panel" aria-labelledby="dashboard-heading">
       <div className="admin-header">
-        <h2>My Dashboard</h2>
+        <h2 id="dashboard-heading">My Dashboard</h2>
         <div>
           <span>{profile.email}</span>
           <button type="button" onClick={() => loadProfile()} disabled={loading}>
@@ -157,13 +163,19 @@ export default function UserDashboard() {
           <span className="stat-label">Role</span>
           <strong className="stat-value">{profile.role || 'user'}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">Admin Access</span>
-          <a href="#admin">Open Admin Panel</a>
-        </div>
+        {isAdmin && (
+          <div className="stat-card">
+            <span className="stat-label">Admin Access</span>
+            <a href="#admin">Open Admin Panel</a>
+          </div>
+        )}
       </div>
 
-      {status && <p>{status}</p>}
+      {status && (
+        <p role="status" aria-live="polite">
+          {status}
+        </p>
+      )}
     </section>
   );
 }
