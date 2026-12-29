@@ -1,0 +1,156 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.navbar {
+  width: 100%;
+  background: #ffffff;
+  padding: 20px 7%;
+  border-bottom: 1px solid #eeeeee;
+  font-family: Arial, sans-serif;
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.nav-logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #14213d;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-logo span {
+  color: #2878ff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #2878ff;
+}
+
+.nav-button {
+  background: #2878ff;
+  color: white;
+  text-decoration: none;
+  padding: 13px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-button:hover {
+  background: #14213d;
+}
+
+/* Hamburger Button */
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #14213d;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+    background: white;
+    padding: 10px 0;
+    order: 4;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 14px 5px;
+  }
+
+  .nav-button {
+    margin-left: auto;
+    margin-right: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 400px) {
+
+  .nav-logo {
+    font-size: 22px;
+  }
+
+  .nav-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+}

@@ -1,0 +1,36 @@
+.admin-panel textarea {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #d4d4d8;
+  border-radius: 4px;
+  min-height: 96px;
+  font-family: inherit;
+}
+
+.admin-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  background: #ffffff;
+}
+
+.status-ok {
+  color: #15803d;
+  margin: 8px 0;
+}
+
+.status-err {
+  color: #b91c1c;
+  margin: 8px 0;
+}
+
+.status-loading,
+.empty-state {
+  color: #64748b;
+  margin: 8px 0;
+}

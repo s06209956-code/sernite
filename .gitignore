@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+.env
+sernite-website/.env
+sernite-website/server/.env
+**/.env
+**/node_modules/
+**/dist/

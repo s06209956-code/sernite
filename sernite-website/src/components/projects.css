@@ -1,0 +1,148 @@
+
+.projects-section {
+  padding: 100px 7%;
+  background: #ffffff;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.projects-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.projects-heading span {
+  color: #536dfe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.projects-heading h2 {
+  color: #172554;
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.projects-heading p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.project-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  transition: 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(23, 37, 84, 0.1);
+}
+
+.project-preview {
+  height: 190px;
+  background: linear-gradient(135deg, #172554, #536dfe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.project-preview > span {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: #ffffff;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.project-symbol {
+  color: #ffffff;
+  font-size: 65px;
+}
+
+.project-content {
+  padding: 25px;
+}
+
+.project-category {
+  color: #536dfe;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.project-content h3 {
+  color: #172554;
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.project-content p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.project-tags span {
+  background: #eef2ff;
+  color: #4659c9;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.project-content a {
+  color: #536dfe;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-content a:hover {
+  color: #172554;
+}
+
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 70px 6%;
+  }
+
+  .projects-heading h2 {
+    font-size: 30px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
