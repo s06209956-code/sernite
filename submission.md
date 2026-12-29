@@ -5,6 +5,10 @@ Full-stack web application for **Sernite**, combining a multi-page marketing fro
 
 ## Scope & Progress Snapshot
 - **Frontend Pages:** 30 distinct pages (Home, About, Services + 10 service pages, Portfolio, Case Studies, Projects, Team, Careers, Blog + Details, Testimonials, FAQ, Quote, Auth, User/Admin Dashboards, Manage Inquiries).
+- **Frontend Architecture & Design System (`a3c132`):**
+  - Centralized design tokens in `src/styles/token.css` (imported in `src/main.jsx`) and shared timeout/error-guarded API client in `src/api/client.js`.
+  - Refactored marketing sections (`Navbar`, `Hero`, `About`, `Services`, `WhyChoose`, `Expertise`, `Projects`, `Blog`, `Contact`, `Footer`) with consistent surface alternation, responsive grids, accessibility landmarks, and stale-response guards on detail views.
+  - Verified build and pushed to `master` (`fad9ec7..a3c132`).
 - **Backend & Collections:** Auth (JWT + RBAC), Contacts, Quote Requests, Projects/Portfolio, Blogs, Testimonials, and Careers wired to MongoDB Atlas (`sernite`).
 - **Admin Dashboard (`#admin` / `adminInquiries.jsx`):**
   - Styled to align with `adminInquiries.css` (`.admin-panel`, `.admin-stats`, `.stat-card`, `.admin-tabs`, `.admin-card`).
@@ -15,14 +19,16 @@ Full-stack web application for **Sernite**, combining a multi-page marketing fro
 ## Folder Structure
 ```text
 sernite/
-├── sernite_website/
+├── sernite-website/
 │   ├── src/
 │   │   ├── api/
 │   │   │   └── client.js
 │   │   ├── components/
 │   │   │   ├── adminInquiries.jsx
 │   │   │   └── adminInquiries.css
-│   │   └── pages/
+│   │   ├── pages/
+│   │   └── styles/
+│   │       └── token.css
 │   ├── server/
 │   │   ├── middleware/
 │   │   ├── models/
