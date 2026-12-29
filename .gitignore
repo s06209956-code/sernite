@@ -6,3 +6,6 @@ sernite-website/server/.env
 **/.env
 **/node_modules/
 **/dist/
+
+sernite_website/.env
+sernite_website/server/.env
