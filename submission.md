@@ -15,7 +15,7 @@ Full-stack web application for **Sernite**, combining a multi-page marketing fro
 ## Folder Structure
 ```text
 sernite/
-├── sernite-website/
+├── sernite_website/
 │   ├── src/
 │   │   ├── api/
 │   │   │   └── client.js
@@ -23,12 +23,11 @@ sernite/
 │   │   │   ├── adminInquiries.jsx
 │   │   │   └── adminInquiries.css
 │   │   └── pages/
-│   ├── .env
-│   └── package.json
-├── server/
-│   ├── models/
-│   ├── routes/
-│   ├── .env
+│   ├── server/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── package.json
 │   └── package.json
 ├── .gitignore
 └── submission.md
